@@ -1,4 +1,4 @@
-import { siteConfig, operatorConfig } from "@/lib/config/site";
+import { siteConfig } from "@/lib/config/site";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
@@ -47,11 +47,13 @@ export default function TermsPage() {
 
       <h2 className="text-lg font-semibold">Contact</h2>
       <p>
-        {siteConfig.name} is published by {siteConfig.publisherName}.{" "}
-        {operatorConfig.contactEmail
-          ? `Questions about these terms can be sent to ${operatorConfig.contactEmail}.`
-          : "A public email address is not listed yet. Use the Contact page when mail delivery is available."}{" "}
-        <a href="/contact" className="text-primary underline">Contact</a>.
+        {siteConfig.name} is published by {siteConfig.publisherName}. Questions about these terms can be sent
+        by email to{" "}
+        <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary underline">
+          {siteConfig.contactEmail}
+        </a>
+        . See also the{" "}
+        <a href="/contact" className="text-primary underline">Contact</a> page.
       </p>
     </div>
   );

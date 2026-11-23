@@ -26,6 +26,14 @@ export const TOOL_CONTENT_UPDATED: Record<string, Date> = {
   "keyword-density-analyzer": new Date("2026-11-18T00:00:00.000Z"),
   "markdown-editor": new Date("2026-11-18T00:00:00.000Z"),
   "word-counter": new Date("2026-11-18T00:00:00.000Z"),
+  "text-shortener": new Date("2026-11-23T00:00:00.000Z"),
+  "text-simplifier": new Date("2026-11-23T00:00:00.000Z"),
+  "text-expander": new Date("2026-11-23T00:00:00.000Z"),
+  "tone-changer": new Date("2026-11-23T00:00:00.000Z"),
+  "flow-consistency-improver": new Date("2026-11-23T00:00:00.000Z"),
+  "inclusive-language-checker": new Date("2026-11-23T00:00:00.000Z"),
+  "introduction-generator": new Date("2026-11-23T00:00:00.000Z"),
+  "outline-generator": new Date("2026-11-23T00:00:00.000Z"),
 };
 
 /** Pages whose visible copy changed on 9 November 2026. */
@@ -33,3 +41,6 @@ export const PAGE_UPDATED_9_NOV = new Date("2026-11-09T00:00:00.000Z");
 
 /** About, Privacy, and related tool copy updated on 18 November 2026. */
 export const PAGE_UPDATED_18_NOV = new Date("2026-11-18T00:00:00.000Z");
+
+/** Contact and Terms copy updated on 23 November 2026. */
+export const PAGE_UPDATED_23_NOV = new Date("2026-11-23T00:00:00.000Z");

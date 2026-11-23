@@ -15,11 +15,23 @@ export default function Page() {
         <>
           <h2>How it works</h2>
           <p>Paste text and click Generate. The AI condenses it, cutting redundancy and filler while keeping every essential point.</p>
-          <h2>Example use</h2>
-          <p>Fitting a paragraph into a tighter word or character limit without losing key information.</p>
+          <h2>Compared with similar tools</h2>
+          <p>
+            The shortener keeps your text as prose and keeps every essential point. If you want a much
+            shorter overview, a bullet list, or a choice of short, medium, or long, use the{" "}
+            <a href="/tools/text-summarizer" className="text-primary underline">
+              Text Summarizer
+            </a>{" "}
+            instead.
+          </p>
           <h2>Limitations</h2>
           <ul>
-            <li>This is not a hard character-count tool - the result is noticeably shorter, not an exact target length.</li>
+            <li>There is no length setting. The tool is asked for a noticeably shorter version, not an exact word or character count.</li>
+            <li>
+              To check a limit, paste the result into the{" "}
+              <a href="/tools/word-counter" className="text-primary underline">Word Counter</a> or{" "}
+              <a href="/tools/character-counter" className="text-primary underline">Character Counter</a>.
+            </li>
             <li>If the source is already tight, there may not be much to cut.</li>
           </ul>
         </>

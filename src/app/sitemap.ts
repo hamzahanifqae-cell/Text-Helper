@@ -6,6 +6,7 @@ import {
   CONTENT_UPDATED,
   PAGE_UPDATED_9_NOV,
   PAGE_UPDATED_18_NOV,
+  PAGE_UPDATED_23_NOV,
   TOOL_CONTENT_UPDATED,
 } from "@/lib/seo/content-updated";
 
@@ -13,7 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
   const policyPages = ["/about", "/contact", "/privacy", "/terms"].map((path) => ({
     url: `${base}${path}`,
-    lastModified: path === "/about" || path === "/privacy" ? PAGE_UPDATED_18_NOV : PAGE_UPDATED_9_NOV,
+    lastModified:
+      path === "/contact" || path === "/terms"
+        ? PAGE_UPDATED_23_NOV
+        : path === "/about" || path === "/privacy"
+          ? PAGE_UPDATED_18_NOV
+          : PAGE_UPDATED_9_NOV,
     changeFrequency: "yearly" as const,
     priority: 0.4,
   }));
