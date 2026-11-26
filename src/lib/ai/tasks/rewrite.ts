@@ -92,11 +92,26 @@ export const formalInformalTask = definePlainTextTask<z.infer<typeof directionOp
   },
 });
 
-export const activeVoiceTask = makeTask(
-  "active-voice",
-  "Active Voice Converter",
-  "Rewrite passive-voice sentences into active voice wherever it improves clarity, keeping meaning identical. Leave sentences that are already active, or where passive voice is clearly intentional (e.g. the actor is unknown or irrelevant), unchanged."
-);
+const voiceOptionsSchema = baseOptionsSchema.extend({
+  direction: z.enum(["toActive", "toPassive"]).default("toActive"),
+});
+
+export const activeVoiceTask = definePlainTextTask<z.infer<typeof voiceOptionsSchema>>({
+  id: "active-voice",
+  label: "Active Voice Converter",
+  optionsSchema: voiceOptionsSchema,
+  buildPrompt(text, options) {
+    const roleInstruction =
+      options.direction === "toPassive"
+        ? "Rewrite active-voice sentences in the passive voice, keeping meaning, tense, and every fact identical. Keep the actor in a \"by\" phrase where it was named. Leave sentences that are already passive, or that have no object and cannot be made passive (e.g. \"She laughed.\"), unchanged."
+        : "Rewrite passive-voice sentences into active voice wherever it improves clarity, keeping meaning identical. Leave sentences that are already active, or where passive voice is clearly intentional (e.g. the actor is unknown or irrelevant), unchanged.";
+    return {
+      systemPrompt: buildSystemPrompt({ roleInstruction, protectedPhrases: options.protectedPhrases }),
+      userContent: buildUserContent(text),
+      temperature: 0.5,
+    };
+  },
+});
 
 export const flowConsistencyTask = makeTask(
   "flow-consistency",

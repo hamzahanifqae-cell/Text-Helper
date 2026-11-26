@@ -90,6 +90,13 @@ describe("rewrite direction instructions", () => {
     expect(built.systemPrompt.toLowerCase()).not.toContain("into passive");
   });
 
+  it("offers an active-to-passive direction with its own instruction", () => {
+    const options = activeVoiceTask.optionsSchema.parse({ direction: "toPassive" });
+    const built = activeVoiceTask.buildPrompt("The team reviewed the report.", options);
+    expect(built.systemPrompt).toContain("active-voice sentences in the passive voice");
+    expect(built.systemPrompt).not.toContain("passive-voice sentences into active voice");
+  });
+
   it("offers formal and informal directions with different instructions", () => {
     const formal = formalInformalTask.buildPrompt(
       "I can't make the meeting.",

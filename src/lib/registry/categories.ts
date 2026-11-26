@@ -40,7 +40,7 @@ export const CATEGORIES: Category[] = [
     title: "Rewriting & Writing Assistants",
     description: "Paraphrase, simplify, change tone, and generate copy.",
     audience: "People who already have a draft and want a different wording, tone, or a new opening, close, or outline.",
-    choose: "Use Paraphrase to reword, Text Simplifier for plainer language, and Tone Changer for a named tone. Formal / Informal has two directions. Active Voice only turns passive sentences into active ones. Headline, introduction, conclusion, and outline create a new piece from the text you paste.",
+    choose: "Use Paraphrase to reword, Text Simplifier for plainer language, and Tone Changer for a named tone. Formal / Informal has two directions. The voice converter turns passive sentences into active ones, or active into passive. Headline, introduction, conclusion, and outline create a new piece from the text you paste.",
     startSlug: "paraphrasing-tool",
   },
   {
