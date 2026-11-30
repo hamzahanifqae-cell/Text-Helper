@@ -58,6 +58,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <ThemeScript />
         {adsenseClientId ? (
+          // Google's consent message (AdSense > Privacy & messaging). Same loader as ToolMetric.
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){var t={gdpr:1,ccpa:1,usfl:1,usnat:1,ab:1,monetization:1};var p=new URLSearchParams(location.search);var s="https://fundingchoicesmessages.google.com/i/${adsenseClientId.replace(/^ca-/, "")}?ers=2";if(p.get("fc")==="alwaysshow"){s+="&fc=alwaysshow";var m=p.get("fctype");if(t[m])s+="&fctype="+m;}var e=document.createElement("script");e.async=true;e.src=s;document.head.appendChild(e);})();`,
+            }}
+          />
+        ) : null}
+        {adsenseClientId ? (
           <script
             async
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
