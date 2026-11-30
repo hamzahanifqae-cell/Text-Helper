@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { CATEGORIES, getCategory } from "@/lib/registry/categories";
-import { getTool, getToolsByCategory } from "@/lib/registry/tools";
+import { getTool, getToolsByCategory, isOptionalAiLocalTool, type ToolMeta } from "@/lib/registry/tools";
+import { hasCategoryPage, singleToolSlug } from "@/lib/registry/category-links";
 import { ToolCard } from "@/components/tools/tool-card";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -11,7 +12,7 @@ import { categorySchema } from "@/lib/seo/schema";
 import { adsenseConfig } from "@/lib/config/site";
 
 export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ category: c.id }));
+  return CATEGORIES.filter((c) => hasCategoryPage(c.id)).map((c) => ({ category: c.id }));
 }
 
 export async function generateMetadata({
@@ -21,7 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category: categoryId } = await params;
   const category = getCategory(categoryId);
-  if (!category) return {};
+  if (!category || !hasCategoryPage(category.id)) return {};
   return pageMetadata({
     title: `Browse ${category.title}`,
     description: category.description,
@@ -33,6 +34,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const { category: categoryId } = await params;
   const category = getCategory(categoryId);
   if (!category) notFound();
+  // next.config.ts redirects these first; this is the fallback.
+  const onlySlug = singleToolSlug(category.id);
+  if (onlySlug) permanentRedirect(`/tools/${onlySlug}`);
   const tools = getToolsByCategory(category.id);
 
   return (
@@ -60,7 +64,53 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           <ToolCard key={tool.slug} tool={tool} />
         ))}
       </div>
+      <section className="mt-10" aria-labelledby="compare-heading">
+        <h2 id="compare-heading" className="text-lg font-semibold">
+          Compare the {tools.length} tools
+        </h2>
+        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+          What each tool does, and whether the text you paste leaves your browser.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-lg border border-border">
+          <table className="w-full min-w-[36rem] text-left text-sm">
+            <thead className="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold">Tool</th>
+                <th scope="col" className="px-4 py-3 font-semibold">What it does</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Where your text goes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tools.map((tool) => (
+                <tr key={tool.slug} className="border-t border-border align-top">
+                  <th scope="row" className="px-4 py-3 font-medium">
+                    <Link href={`/tools/${tool.slug}`} className="text-primary hover:underline">
+                      {tool.title}
+                    </Link>
+                  </th>
+                  <td className="px-4 py-3 text-muted-foreground">{tool.shortDescription}</td>
+                  <td className="px-4 py-3 text-muted-foreground">{textDestination(tool)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+          The <Link href="/privacy" className="text-primary hover:underline">privacy page</Link> lists every
+          tool by where its text is processed.
+        </p>
+      </section>
       <AdSlot slot="category-bottom" className="mt-10" enabled={adsenseConfig.enabled} clientId={adsenseConfig.clientId} />
     </div>
   );
+}
+
+function textDestination(tool: ToolMeta): string {
+  if (isOptionalAiLocalTool(tool.slug)) {
+    return "Stays in your browser. Sent to Groq through TextHelper only if you click the optional AI control.";
+  }
+  if (tool.kind === "ai") {
+    return "Sent to Groq through TextHelper when you click generate or rewrite. Not sent while you type.";
+  }
+  return "Stays in your browser.";
 }

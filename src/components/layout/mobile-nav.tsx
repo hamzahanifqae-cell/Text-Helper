@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils/cn";
 import { Menu, X } from "lucide-react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { CATEGORIES } from "@/lib/registry/categories";
+import { categoryHref } from "@/lib/registry/category-links";
 import { getToolsByCategory } from "@/lib/registry/tools";
 import { Button } from "@/components/ui/button";
 
@@ -40,7 +41,7 @@ export function MobileNav() {
             {CATEGORIES.map((category) => (
               <div key={category.id}>
                 <Link
-                  href={`/categories/${category.id}`}
+                  href={categoryHref(category.id)}
                   onClick={() => setOpen(false)}
                   aria-current={pathname === `/categories/${category.id}` ? "page" : undefined}
                   className={cn("rounded-md px-2 py-1 text-sm font-semibold", pathname === `/categories/${category.id}` && "bg-accent text-primary")}

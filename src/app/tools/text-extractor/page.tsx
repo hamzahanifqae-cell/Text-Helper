@@ -21,7 +21,7 @@ export default function Page() {
           </p>
           <h2>Example</h2>
           <p>
-            From &quot;Ping ada@example.com and visit https://example.com #launch&quot;, the email mode lists
+            From &quot;Ping ada@example.com and visit https://example.com #launch&quot;, the email mode lists{" "}
             <code>ada@example.com</code>, the URL mode lists <code>https://example.com</code>, and the
             hashtag mode lists <code>#launch</code>.
           </p>

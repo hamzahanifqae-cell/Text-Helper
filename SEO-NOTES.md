@@ -193,3 +193,13 @@ Still for you, after you confirm the email and deploy:
 2. Confirm SMTP on the server with one real test message, or leave the form in its current "not sent" state.
 3. Publish the European regulations message in AdSense, then run the `fc=alwaysshow&fctype=gdpr` preview and use Ad privacy choices to reopen it.
 4. Deploy this build. It is not uploaded.
+
+## Category pages, 30 November 2026
+
+After the AdSense "not approved" notice on 28 November 2026 (generic email, no site-specific reason shown), the thin category hubs were reworked. No page was added.
+
+- The seven one-tool categories (grammar, humanizer, summarization, ai-detection, cleanup, case, lists) no longer have pages. `/categories/<id>` returns a permanent redirect (308) to its only tool, set in `next.config.ts` from `src/lib/registry/category-links.ts`. They are out of the sitemap (44 URLs now). Menus, footer, and homepage tiles link straight to the tool. Tool breadcrumbs skip a category that has no page.
+- The six remaining category pages (counters, rewriting, readability, compare, privacy, formatting) have a comparison table: each tool, what it does, and where the pasted text goes, taken from the tool registry (`kind` and the optional-AI list). Their sitemap `lastmod` is 2026-11-30.
+- If a category later gets a second tool, its page comes back automatically and the redirect stops.
+
+Checked locally: lint, typecheck, 140 unit tests, production build. On the built server, the seven old addresses returned 308 to the right tool, the six pages returned 200 with the table, and no page linked to a retired category address. Not deployed.

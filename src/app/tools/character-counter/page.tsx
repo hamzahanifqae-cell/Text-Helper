@@ -15,7 +15,7 @@ export default function Page() {
         <>
           <h2>Example</h2>
           <p>
-            <code>Hello, world!</code> is 13 characters with spaces and 12 without spaces.
+            <code>Hello, world!</code> is 13 characters with spaces and 12 without spaces.{" "}
             <code>Hello   world</code> is also 13 with spaces, because the three spaces between the words
             all count, and 10 without spaces. <code>café 👍🏽</code> is 6 characters with the space and 5
             without it: é is one character, and the emoji is one character.

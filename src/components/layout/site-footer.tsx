@@ -3,6 +3,7 @@ import { Logo } from "@/components/brand/logo";
 import { AdPrivacyChoices } from "@/components/privacy/ad-privacy-choices";
 import { adsenseConfig } from "@/lib/config/site";
 import { CATEGORIES } from "@/lib/registry/categories";
+import { categoryHref } from "@/lib/registry/category-links";
 
 export function SiteFooter() {
   return (
@@ -22,7 +23,7 @@ export function SiteFooter() {
           <ul className="mt-3 flex flex-col gap-2">
             {CATEGORIES.slice(0, 6).map((c) => (
               <li key={c.id}>
-                <Link href={`/categories/${c.id}`} className="text-sm text-muted-foreground hover:text-foreground">
+                <Link href={categoryHref(c.id)} className="text-sm text-muted-foreground hover:text-foreground">
                   {c.title}
                 </Link>
               </li>
@@ -35,7 +36,7 @@ export function SiteFooter() {
           <ul className="mt-3 flex flex-col gap-2">
             {CATEGORIES.slice(6).map((c) => (
               <li key={c.id}>
-                <Link href={`/categories/${c.id}`} className="text-sm text-muted-foreground hover:text-foreground">
+                <Link href={categoryHref(c.id)} className="text-sm text-muted-foreground hover:text-foreground">
                   {c.title}
                 </Link>
               </li>

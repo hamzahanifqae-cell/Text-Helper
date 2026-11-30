@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
 import { ChevronDown } from "lucide-react";
 import { CATEGORIES } from "@/lib/registry/categories";
+import { categoryHref } from "@/lib/registry/category-links";
 import { getToolsByCategory } from "@/lib/registry/tools";
 import { ToolIcon } from "@/components/tools/tool-icon";
 import { cn } from "@/lib/utils/cn";
@@ -72,7 +73,7 @@ export function CategoryNav() {
                 {CATEGORIES.map((category) => (
                   <div key={category.id}>
                     <Link
-                      href={`/categories/${category.id}`}
+                      href={categoryHref(category.id)}
                       onClick={() => changeOpen(false)}
                       aria-current={pathname === `/categories/${category.id}` ? "page" : undefined}
                       className={cn("inline-block rounded-md px-1.5 py-1 text-xs font-semibold uppercase tracking-wide text-primary hover:bg-accent", pathname === `/categories/${category.id}` && "bg-accent ring-1 ring-primary/30")}

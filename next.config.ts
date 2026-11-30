@@ -1,10 +1,14 @@
 import type { NextConfig } from "next";
+import { singleToolCategoryRedirects } from "./src/lib/registry/category-links";
 
 const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
   eslint: {
     ignoreDuringBuilds: false,
+  },
+  async redirects() {
+    return singleToolCategoryRedirects().map((r) => ({ ...r, permanent: true }));
   },
   async headers() {
     return [

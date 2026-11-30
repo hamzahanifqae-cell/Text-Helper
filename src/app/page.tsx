@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { ArrowRight, Check, FileText, Sparkles, WandSparkles, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { getPopularTools, TOOLS, getToolsByCategory } from "@/lib/registry/tools";
 import { CATEGORIES } from "@/lib/registry/categories";
+import { categoryHref } from "@/lib/registry/category-links";
 import { categoryColor } from "@/lib/registry/tool-colors";
 import { ToolCard } from "@/components/tools/tool-card";
 import { ToolIcon } from "@/components/tools/tool-icon";
@@ -98,7 +99,7 @@ export default function HomePage() {
           <div className="mb-7"><p className="eyebrow mb-2">Browse the toolkit</p><h2 className="section-heading">What are you working on?</h2></div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{CATEGORIES.map(category => {
             const tools = getToolsByCategory(category.id);
-            return <Link key={category.id} href={`/categories/${category.id}`} className="category-tile" data-color={categoryColor(category.id)}>
+            return <Link key={category.id} href={categoryHref(category.id)} className="category-tile" data-color={categoryColor(category.id)}>
               <span className="tool-card-icon shrink-0"><ToolIcon name={tools[0]?.icon ?? "FileText"} className="h-5 w-5" /></span>
               <div className="min-w-0 flex-1"><h3 className="text-sm font-semibold">{category.title}</h3><p className="mt-1 text-xs text-muted-foreground">{`${tools.length} ${tools.length === 1 ? "tool" : "tools"} to explore`}</p></div><ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground" />
             </Link>;

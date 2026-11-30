@@ -21,7 +21,7 @@ export default function Page() {
           </p>
           <h2>Example</h2>
           <p>
-            Escape turns <code>&lt;div class=&quot;note&quot;&gt;</code> into
+            Escape turns <code>&lt;div class=&quot;note&quot;&gt;</code> into{" "}
             <code>&amp;lt;div class=&amp;quot;note&amp;quot;&amp;gt;</code>. Unescape reverses that.
           </p>
           <h2>Limitations</h2>

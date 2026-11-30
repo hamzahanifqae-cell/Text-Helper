@@ -44,3 +44,6 @@ export const PAGE_UPDATED_18_NOV = new Date("2026-11-18T00:00:00.000Z");
 
 /** Contact and Terms copy updated on 23 November 2026. */
 export const PAGE_UPDATED_23_NOV = new Date("2026-11-23T00:00:00.000Z");
+
+/** Category pages gained a tool comparison table on 30 November 2026. */
+export const PAGE_UPDATED_30_NOV = new Date("2026-11-30T00:00:00.000Z");

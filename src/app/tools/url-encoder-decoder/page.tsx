@@ -15,13 +15,13 @@ export default function Page() {
         <>
           <h2>How it works</h2>
           <p>
-            Encode converts text into percent-encoded form safe for a URL component (via
+            Encode converts text into percent-encoded form safe for a URL component (via{" "}
             <code>encodeURIComponent</code>). Decode reverses valid percent-encoded text. Everything runs in
             your browser.
           </p>
           <h2>Example</h2>
           <p>
-            Encode turns <code>hello world &amp; you</code> into
+            Encode turns <code>hello world &amp; you</code> into{" "}
             <code>hello%20world%20%26%20you</code>. Use this for a query value or path segment, not for an
             entire page URL that already has structure you want to keep.
           </p>

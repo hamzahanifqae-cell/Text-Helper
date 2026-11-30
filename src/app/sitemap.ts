@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { TOOLS } from "@/lib/registry/tools";
 import { CATEGORIES } from "@/lib/registry/categories";
+import { hasCategoryPage } from "@/lib/registry/category-links";
 import { siteConfig } from "@/lib/config/site";
 import {
   CONTENT_UPDATED,
   PAGE_UPDATED_9_NOV,
   PAGE_UPDATED_18_NOV,
   PAGE_UPDATED_23_NOV,
+  PAGE_UPDATED_30_NOV,
   TOOL_CONTENT_UPDATED,
 } from "@/lib/seo/content-updated";
 
@@ -29,10 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : 0.6,
   }));
-  const categoryPages = CATEGORIES.map((c) => ({
+  const categoryPages = CATEGORIES.filter((c) => hasCategoryPage(c.id)).map((c) => ({
     url: `${base}/categories/${c.id}`,
-    lastModified:
-      c.id === "grammar" || c.id === "ai-detection" ? PAGE_UPDATED_18_NOV : PAGE_UPDATED_9_NOV,
+    lastModified: PAGE_UPDATED_30_NOV,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

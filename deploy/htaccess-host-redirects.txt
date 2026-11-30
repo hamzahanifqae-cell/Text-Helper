@@ -1,0 +1,29 @@
+# Host redirect for texthelper.online (cPanel + Passenger).
+#
+# Why: on 26 Nov 2026 https://texthelper.online.techshaker.com/ returned HTTP 200
+# with the full site. cPanel creates that alias for every addon domain. Search
+# Console showed Google discovering pages through the same alias on ToolMetric.
+#
+# www and plain HTTP already redirect correctly on the server. Only one rule
+# needs to change: in ~/public_html/.htaccess (the texthelper.online document
+# root), find the rule that matches "^www\.texthelper\.online$" and replace
+# that one RewriteCond line with the two lines below. Keep the RewriteRule
+# under it and everything else, including the Passenger block, as they are.
+
+  RewriteCond %{HTTP_HOST} !^texthelper\.online$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+
+# If no such www rule exists, paste this whole block at the TOP of the file,
+# above "# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN":
+#
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTP_HOST} !^texthelper\.online$ [NC]
+#   RewriteCond %{REQUEST_URI} !^/\.well-known/
+#   RewriteRule ^ https://texthelper.online%{REQUEST_URI} [L,R=301]
+# </IfModule>
+#
+# Check after saving (should print 301 and https://texthelper.online/):
+#   curl -sI https://texthelper.online.techshaker.com/ | head -3
+#   curl -sI https://www.texthelper.online/ | head -3
+#   curl -sI https://texthelper.online/ | head -1     (must stay 200)

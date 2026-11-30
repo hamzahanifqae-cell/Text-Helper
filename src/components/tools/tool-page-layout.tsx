@@ -2,6 +2,7 @@ import { ToolMeta } from "@/lib/registry/tools";
 import { ToolIcon } from "@/components/tools/tool-icon";
 import { Badge } from "@/components/ui/badge";
 import { getCategory } from "@/lib/registry/categories";
+import { hasCategoryPage } from "@/lib/registry/category-links";
 import { JsonLd } from "@/components/seo/json-ld";
 import { RelatedTools } from "@/components/seo/related-tools";
 import { toolSchema } from "@/lib/seo/schema";
@@ -16,7 +17,8 @@ export function ToolPageLayout({
   children: React.ReactNode;
   instructions: React.ReactNode;
 }) {
-  const category = getCategory(tool.category);
+  // One-tool categories redirect to the tool, so they are left out of the trail.
+  const category = hasCategoryPage(tool.category) ? getCategory(tool.category) : undefined;
   return (
     <div className="container-page py-8 sm:py-10">
       <JsonLd data={toolSchema(tool, category)} />

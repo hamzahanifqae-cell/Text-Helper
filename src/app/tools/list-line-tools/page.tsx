@@ -20,8 +20,8 @@ export default function Page() {
           </p>
           <h2>Example</h2>
           <p>
-            <code>banana</code>, <code>Apple</code>, <code>apple</code> sorted A–Z becomes
-            <code>Apple</code>, <code>apple</code>, <code>banana</code>. Remove duplicates keeps the first
+            <code>banana</code>, <code>Apple</code>, <code>apple</code> sorted A–Z becomes{" "}
+            <code>Apple</code>, <code>apple</code>, <code>banana</code>. Remove duplicates keeps the first{" "}
             <code>Apple</code> and drops the later <code>apple</code> when matching is case-insensitive.
           </p>
           <h2>What each operation does</h2>
