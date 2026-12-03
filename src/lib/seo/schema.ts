@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/config/site";
 import type { Category } from "@/lib/registry/categories";
 import type { ToolMeta } from "@/lib/registry/tools";
+import type { FaqItem } from "@/components/seo/faq-section";
 
 export function absoluteUrl(path: string): string {
   return new URL(path, siteConfig.url).toString();
@@ -16,7 +17,7 @@ export function websiteSchema() {
   };
 }
 
-export function toolSchema(tool: ToolMeta, category: Category | undefined) {
+export function toolSchema(tool: ToolMeta, category: Category | undefined, faq: FaqItem[] = []) {
   const url = absoluteUrl(`/tools/${tool.slug}`);
   const crumbs = [
     { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
@@ -53,6 +54,19 @@ export function toolSchema(tool: ToolMeta, category: Category | undefined) {
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.url },
       },
+      ...(faq.length
+        ? [
+            {
+              "@type": "FAQPage",
+              url,
+              mainEntity: faq.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: { "@type": "Answer", text: item.answer },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

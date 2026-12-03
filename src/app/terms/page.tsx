@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "Terms",
-  description: "Terms of use for TextHelper.",
+  description: "Terms of use for TextHelper's free text tools: what you may use them for, how AI results should be checked, and the limits of what we are responsible for.",
   path: "/terms",
 });
 

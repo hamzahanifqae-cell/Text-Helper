@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Contact Hamza Hanif, the publisher of TextHelper.",
+  description: "Contact TextHelper about a tool that is not working, a suggestion for a new text tool, a privacy question, or anything else about the site.",
   path: "/contact",
 });
 

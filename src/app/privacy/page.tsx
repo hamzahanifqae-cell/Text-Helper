@@ -10,7 +10,7 @@ import { AdPrivacyChoices } from "@/components/privacy/ad-privacy-choices";
 
 export const metadata = pageMetadata({
   title: "Privacy",
-  description: "How TextHelper handles your text and data.",
+  description: "How TextHelper handles your text: which tools run only in your browser, which AI tools send text to Groq when you click, and what cookies and analytics are used.",
   path: "/privacy",
 });
 

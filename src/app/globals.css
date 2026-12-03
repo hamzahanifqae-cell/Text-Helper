@@ -243,6 +243,11 @@ button, a, input, textarea { transition-duration: 160ms; }
 .prose-tool h1, .prose-tool h2, .prose-tool h3 { color: var(--foreground); }
 .prose-tool h1 { font-size: 2.4rem; line-height: 1.2; }
 .prose-tool h2 { font-size: 1.3rem; }
+.prose-tool h3 { font-size: 1.05rem; }
+.prose-tool .table-scroll { overflow-x: auto; margin: 0.75em 0 1.1em; }
+.prose-tool table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+.prose-tool th, .prose-tool td { border: 1px solid var(--border); padding: 0.45em 0.7em; text-align: left; vertical-align: top; }
+.prose-tool thead th { background: var(--muted); font-weight: 600; }
 @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
 @media (max-width: 639px) { .hero-grid { padding-top: 2.6rem; padding-bottom: 2.6rem; gap: 2.2rem; } .hero-preview { padding: .8rem; } .preview-paper { padding: 1.15rem; } .workspace-shell { border-radius: 1rem; } .editor-toolbar { padding: .6rem; } }
 

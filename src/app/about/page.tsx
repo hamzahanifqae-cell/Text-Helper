@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "About",
-  description: "What TextHelper is, how its tools work, and how it handles your text.",
+  description: "What TextHelper is, who runs it, how its 30+ free text tools work, which ones use AI, and how your text is handled when you use them.",
   path: "/about",
 });
 

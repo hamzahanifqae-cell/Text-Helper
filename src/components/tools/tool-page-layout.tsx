@@ -5,6 +5,7 @@ import { getCategory } from "@/lib/registry/categories";
 import { hasCategoryPage } from "@/lib/registry/category-links";
 import { JsonLd } from "@/components/seo/json-ld";
 import { RelatedTools } from "@/components/seo/related-tools";
+import { FaqSection, type FaqItem } from "@/components/seo/faq-section";
 import { toolSchema } from "@/lib/seo/schema";
 import Link from "next/link";
 
@@ -12,16 +13,21 @@ export function ToolPageLayout({
   tool,
   children,
   instructions,
+  heading,
+  faq = [],
 }: {
   tool: ToolMeta;
   children: React.ReactNode;
   instructions: React.ReactNode;
+  /** H1 text when people search for the tool by a different name than its registry title. */
+  heading?: string;
+  faq?: FaqItem[];
 }) {
   // One-tool categories redirect to the tool, so they are left out of the trail.
   const category = hasCategoryPage(tool.category) ? getCategory(tool.category) : undefined;
   return (
     <div className="container-page py-8 sm:py-10">
-      <JsonLd data={toolSchema(tool, category)} />
+      <JsonLd data={toolSchema(tool, category, faq)} />
       <nav className="mb-4 text-sm text-muted-foreground" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-foreground">
           Home
@@ -48,7 +54,7 @@ export function ToolPageLayout({
             <ToolIcon name={tool.icon} className="h-5 w-5" />
           </span>
           <div>
-            <h1 className="text-3xl font-semibold sm:text-4xl">{tool.title}</h1>
+            <h1 className="text-3xl font-semibold sm:text-4xl">{heading ?? tool.title}</h1>
             <p className="mt-1 max-w-2xl text-muted-foreground">{tool.shortDescription}</p>
           </div>
         </div>
@@ -60,7 +66,10 @@ export function ToolPageLayout({
 
       <div className="workspace-shell">{children}</div>
 
-      <div className="prose-tool mt-12 max-w-3xl border-t border-border pt-8">{instructions}</div>
+      <div className="prose-tool mt-12 max-w-3xl border-t border-border pt-8">
+        {instructions}
+        {faq.length > 0 && <FaqSection items={faq} />}
+      </div>
       <RelatedTools slug={tool.slug} />
     </div>
   );

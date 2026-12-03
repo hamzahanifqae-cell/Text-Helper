@@ -7,7 +7,7 @@ import { hasCategoryPage, singleToolSlug } from "@/lib/registry/category-links";
 import { ToolCard } from "@/components/tools/tool-card";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { JsonLd } from "@/components/seo/json-ld";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { CATEGORY_DESCRIPTIONS, pageMetadata } from "@/lib/seo/metadata";
 import { categorySchema } from "@/lib/seo/schema";
 import { adsenseConfig } from "@/lib/config/site";
 
@@ -25,7 +25,7 @@ export async function generateMetadata({
   if (!category || !hasCategoryPage(category.id)) return {};
   return pageMetadata({
     title: `Browse ${category.title}`,
-    description: category.description,
+    description: CATEGORY_DESCRIPTIONS[category.id] ?? category.description,
     path: `/categories/${category.id}`,
   });
 }
