@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { AIRewriteWorkspace } from "@/components/tools/ai-rewrite-workspace";
 
 const tool = getTool("introduction-generator")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("introduction-generator")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -35,6 +37,7 @@ export default function Page() {
             <li>The result reflects only what&apos;s in the pasted content - it won&apos;t reference facts you haven&apos;t included.</li>
             <li>Review tone and claims before publishing, as with any AI-generated text.</li>
           </ul>
+          <ToolGuide slug="introduction-generator" />
         </>
       }
     >

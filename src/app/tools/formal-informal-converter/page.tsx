@@ -144,6 +144,39 @@ export default function Page() {
             These show the kind of change to expect. The tool&apos;s wording on your text will differ.
           </p>
 
+          <h2>Formal to informal examples</h2>
+          <p>
+            Going the other way is just as common: a message that reads like a legal letter when it&apos;s only
+            going to a colleague or a friend. Informal doesn&apos;t mean sloppy. It means shorter sentences,
+            everyday words and contractions.
+          </p>
+          <ul>
+            <li>
+              &quot;I would like to inform you that the meeting has been postponed.&quot; → &quot;Heads up, the
+              meeting&apos;s been moved.&quot;
+            </li>
+            <li>
+              &quot;Please do not hesitate to contact me should you require further assistance.&quot; → &quot;Let me
+              know if you need anything else.&quot;
+            </li>
+            <li>
+              &quot;We regret to inform you that the item is currently unavailable.&quot; → &quot;Sorry, that one&apos;s
+              out of stock right now.&quot;
+            </li>
+            <li>
+              &quot;I am writing to enquire about the availability of the apartment.&quot; → &quot;Hi, is the
+              apartment still free?&quot;
+            </li>
+            <li>
+              &quot;It would be greatly appreciated if you could review the attached document.&quot; → &quot;Could
+              you take a look at the file I sent?&quot;
+            </li>
+          </ul>
+          <p>
+            A good test for informal writing: read it out loud. If it sounds like something you&apos;d actually
+            say, you&apos;re there.
+          </p>
+
           <h2>Who uses it</h2>
           <ul>
             <li>

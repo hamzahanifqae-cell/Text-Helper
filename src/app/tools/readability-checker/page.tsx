@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { ReadabilityWorkspace } from "@/components/tools/implementations/readability-workspace";
 
 const tool = getTool("readability-checker")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("readability-checker")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -36,6 +38,7 @@ export default function Page() {
               ranking.
             </li>
           </ul>
+          <ToolGuide slug="readability-checker" />
         </>
       }
     >

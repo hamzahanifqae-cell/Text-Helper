@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { ListLineToolsWorkspace } from "@/components/tools/implementations/list-line-tools-workspace";
 
 const tool = getTool("list-line-tools")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("list-line-tools")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -45,6 +47,7 @@ export default function Page() {
           </ul>
           <h2>Limitations</h2>
           <p>Sorting is alphabetical, not numeric. <code>10</code> can sort before <code>2</code>.</p>
+          <ToolGuide slug="list-line-tools" />
         </>
       }
     >

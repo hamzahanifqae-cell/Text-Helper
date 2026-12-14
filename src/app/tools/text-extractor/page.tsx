@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { TextExtractorWorkspace } from "@/components/tools/implementations/text-extractor-workspace";
 
 const tool = getTool("text-extractor")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("text-extractor")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -30,6 +32,7 @@ export default function Page() {
             Pattern-based detection can miss unusual formats or pick up a false positive. Review the list
             before relying on it.
           </p>
+          <ToolGuide slug="text-extractor" />
         </>
       }
     >

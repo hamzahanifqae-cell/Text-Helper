@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { AIRewriteWorkspace } from "@/components/tools/ai-rewrite-workspace";
 
 const tool = getTool("outline-generator")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("outline-generator")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -38,6 +40,7 @@ export default function Page() {
             <li>The model is asked for this format, but it is not guaranteed. Check the indentation before you rely on it.</li>
             <li>The outline only reflects points already in your text - it won&apos;t suggest content you haven&apos;t written.</li>
           </ul>
+          <ToolGuide slug="outline-generator" />
         </>
       }
     >

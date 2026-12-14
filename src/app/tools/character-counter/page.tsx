@@ -1,5 +1,6 @@
 import { getTool } from "@/lib/registry/tools";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { TextStatsWorkspace } from "@/components/tools/implementations/text-stats-workspace";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("character-counter")}
       instructions={
         <>
           <h2>Example</h2>
@@ -30,6 +32,7 @@ export default function Page() {
           </p>
           <h2>Selected text</h2>
           <p>Select any portion of your text in the box above to see a character count for just that selection.</p>
+          <ToolGuide slug="character-counter" />
         </>
       }
     >

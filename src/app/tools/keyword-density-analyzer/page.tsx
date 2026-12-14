@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { KeywordDensityWorkspace } from "@/components/tools/implementations/keyword-density-workspace";
 
 const tool = getTool("keyword-density-analyzer")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("keyword-density-analyzer")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -32,6 +34,7 @@ export default function Page() {
               domain.
             </li>
           </ul>
+          <ToolGuide slug="keyword-density-analyzer" />
         </>
       }
     >

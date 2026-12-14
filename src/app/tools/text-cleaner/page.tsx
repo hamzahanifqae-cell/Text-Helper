@@ -1,5 +1,6 @@
 import { getTool } from "@/lib/registry/tools";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { TextCleanerWorkspace } from "@/components/tools/implementations/text-cleaner-workspace";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("text-cleaner")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -32,6 +34,7 @@ export default function Page() {
             <li><strong>Remove HTML tags</strong> - strips tags and decodes common HTML entities.</li>
             <li><strong>Tabs/spaces conversion</strong> - converts between tab characters and 4-space indentation.</li>
           </ul>
+          <ToolGuide slug="text-cleaner" />
         </>
       }
     >

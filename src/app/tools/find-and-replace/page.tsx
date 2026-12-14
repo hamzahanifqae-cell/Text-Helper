@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { FindReplaceWorkspace } from "@/components/tools/implementations/find-replace-workspace";
 
 const tool = getTool("find-and-replace")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("find-and-replace")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -35,6 +37,7 @@ export default function Page() {
           </ul>
           <h2>Limitations</h2>
           <p>This tool does not support regular expressions. Review the preview before replacing in a long draft.</p>
+          <ToolGuide slug="find-and-replace" />
         </>
       }
     >

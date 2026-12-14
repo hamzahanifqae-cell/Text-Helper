@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { AIRewriteWorkspace } from "@/components/tools/ai-rewrite-workspace";
 
 const tool = getTool("paraphrasing-tool")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("paraphrasing-tool")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -34,6 +36,7 @@ export default function Page() {
             <li>Very short input may come back nearly unchanged.</li>
             <li>The model can drop a nuance. Check accuracy before publishing.</li>
           </ul>
+          <ToolGuide slug="paraphrasing-tool" />
         </>
       }
     >

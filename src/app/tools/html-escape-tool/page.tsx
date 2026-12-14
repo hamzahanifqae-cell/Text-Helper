@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { HtmlEscapeWorkspace } from "@/components/tools/implementations/html-escape-workspace";
 
 const tool = getTool("html-escape-tool")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("html-escape-tool")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -29,6 +31,7 @@ export default function Page() {
             This is for displaying text inside HTML, not for sanitizing a full page of markup that should still
             render as HTML.
           </p>
+          <ToolGuide slug="html-escape-tool" />
         </>
       }
     >

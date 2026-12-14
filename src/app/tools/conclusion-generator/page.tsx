@@ -98,6 +98,48 @@ export default function Page() {
             <li>Apologies such as &quot;This is only my opinion, but…&quot;</li>
           </ul>
 
+          <h2>Essay conclusion examples</h2>
+          <p>
+            Three short examples of the sort of closing paragraph teachers tend to like. Each one restates the
+            argument in new words, ties the points together and ends on why it matters, without bringing in
+            anything new.
+          </p>
+          <h3>Argumentative essay</h3>
+          <p>
+            <em>Topic: should homework be banned in primary school?</em>
+          </p>
+          <p>
+            Homework at primary level costs children time they need for play, sleep and family, and the research
+            on its benefits at that age is thin. That doesn&apos;t mean learning should stop at the school gate,
+            but reading together or a trip to the library does more for a seven-year-old than another worksheet.
+            Schools that drop formal homework aren&apos;t lowering standards; they&apos;re putting the hours where
+            they actually help.
+          </p>
+          <h3>Research paper</h3>
+          <p>
+            <em>Topic: the effect of phone use on sleep in teenagers.</em>
+          </p>
+          <p>
+            Across the three studies reviewed, teenagers who used their phones in the hour before bed fell asleep
+            later and slept for less time on school nights. Screen light and late-night messaging both played a
+            part, though the data can&apos;t yet separate the two. Simple steps, such as charging phones outside
+            the bedroom, are cheap to try and worth testing in a larger study.
+          </p>
+          <h3>Narrative essay</h3>
+          <p>
+            <em>Topic: the first time I got lost in a new city.</em>
+          </p>
+          <p>
+            By the time I found the right bus stop, I&apos;d walked for two hours and asked six strangers for
+            directions, and every one of them had stopped to help. I&apos;d set out that morning nervous about a
+            city I didn&apos;t know. I came home knowing a little more of it, and trusting the people in it a lot
+            more than I expected to.
+          </p>
+          <p>
+            If your conclusion sounds flat, read it straight after your introduction. It should feel like the
+            same piece of writing has moved forward, not like the introduction copied out again.
+          </p>
+
           <h2>Conclusions for different kinds of writing</h2>
           <ul>
             <li>

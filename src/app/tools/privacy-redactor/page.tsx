@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { PrivacyRedactorWorkspace } from "@/components/tools/implementations/privacy-redactor-workspace";
 
 const tool = getTool("privacy-redactor")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("privacy-redactor")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -33,6 +35,7 @@ export default function Page() {
             <li>This does not redact names, street addresses, or other personal information.</li>
             <li>This is not a guarantee of complete anonymization.</li>
           </ul>
+          <ToolGuide slug="privacy-redactor" />
         </>
       }
     >

@@ -1,5 +1,6 @@
 import { getTool } from "@/lib/registry/tools";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { TextStatsWorkspace } from "@/components/tools/implementations/text-stats-workspace";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("reading-time-calculator")}
       instructions={
         <>
           <h2>Example</h2>
@@ -23,6 +25,7 @@ export default function Page() {
           </p>
           <h2>Limitations</h2>
           <p>These figures are most accurate for straightforward English prose; dense technical writing, poetry, or other languages will read at different real-world speeds.</p>
+          <ToolGuide slug="reading-time-calculator" />
         </>
       }
     >

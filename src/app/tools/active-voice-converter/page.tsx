@@ -20,6 +20,20 @@ const TENSES = [
   ["Modal verb", "The chef can cook the meal.", "The meal can be cooked by the chef.", "modal + be + past participle"],
 ];
 
+// Everyday sentences people actually paste in. Checked by hand: same tense, same meaning.
+const EXAMPLES = [
+  ["The email was sent by Sarah this morning.", "Sarah sent the email this morning."],
+  ["The decision has been made by the board.", "The board has made the decision."],
+  ["Your order will be delivered by our courier tomorrow.", "Our courier will deliver your order tomorrow."],
+  ["The match was won by the home team.", "The home team won the match."],
+  ["The report is being reviewed by the manager.", "The manager is reviewing the report."],
+  ["The song was written by two students.", "Two students wrote the song."],
+  ["Mistakes were made in the first draft.", "We made mistakes in the first draft."],
+  ["The results will be announced by the school on Friday.", "The school will announce the results on Friday."],
+  ["The bridge had been repaired by the time we arrived.", "Workers had repaired the bridge by the time we arrived."],
+  ["The homework must be finished by every student.", "Every student must finish the homework."],
+];
+
 const FAQ: FaqItem[] = [
   {
     question: "What is passive voice?",
@@ -95,6 +109,35 @@ export default function Page() {
             as it is.
           </p>
           <p>Another run can word the result differently. Read it before you use it.</p>
+
+          <h2>Passive to active voice examples</h2>
+          <p>
+            Here are ten sentences of the kind people usually paste in, from emails, essays and school
+            homework, with the active version next to each. Two of them (&quot;Mistakes were made&quot; and the
+            bridge) don&apos;t name who did the action, so the active version has to add someone. That&apos;s the
+            part a converter can&apos;t always guess, and it&apos;s worth checking yourself.
+          </p>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Passive</th>
+                  <th scope="col">Active</th>
+                </tr>
+              </thead>
+              <tbody>
+                {EXAMPLES.map(([passive, active]) => (
+                  <tr key={passive}>
+                    <td>{passive}</td>
+                    <td>{active}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Read any of the rows from right to left and you have an active to passive example as well.
+          </p>
 
           <h2>Active and passive voice in every tense</h2>
           <p>

@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { SummarizerWorkspace } from "@/components/tools/implementations/summarizer-workspace";
 
 const tool = getTool("text-summarizer")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("text-summarizer")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -26,6 +28,7 @@ export default function Page() {
             <li>Summaries can still miss nuance or over-compress - review against the source before relying on it.</li>
             <li>Length settings are approximate guides for the AI, not exact word counts.</li>
           </ul>
+          <ToolGuide slug="text-summarizer" />
         </>
       }
     >

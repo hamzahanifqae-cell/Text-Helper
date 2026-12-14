@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { TextCompareWorkspace } from "@/components/tools/implementations/text-compare-workspace";
 
 const tool = getTool("text-compare")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("text-compare")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -29,6 +31,7 @@ export default function Page() {
             Very large pastes can make the highlight hard to scan. Use line mode for long drafts when you care
             about whole-line changes.
           </p>
+          <ToolGuide slug="text-compare" />
         </>
       }
     >

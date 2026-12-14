@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { AIRewriteWorkspace } from "@/components/tools/ai-rewrite-workspace";
 
 const tool = getTool("text-shortener")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("text-shortener")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -34,6 +36,7 @@ export default function Page() {
             </li>
             <li>If the source is already tight, there may not be much to cut.</li>
           </ul>
+          <ToolGuide slug="text-shortener" />
         </>
       }
     >

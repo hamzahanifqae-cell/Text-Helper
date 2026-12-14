@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { MarkdownEditorWorkspace } from "@/components/tools/implementations/markdown-editor-workspace";
 
 const tool = getTool("markdown-editor")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("markdown-editor")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -30,6 +32,7 @@ export default function Page() {
             your Markdown is stripped of anything that could run code, such as scripts, event handlers, and
             iframes.
           </p>
+          <ToolGuide slug="markdown-editor" />
         </>
       }
     >
