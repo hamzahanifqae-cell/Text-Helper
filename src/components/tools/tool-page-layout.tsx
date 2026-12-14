@@ -6,6 +6,7 @@ import { hasCategoryPage } from "@/lib/registry/category-links";
 import { JsonLd } from "@/components/seo/json-ld";
 import { RelatedTools } from "@/components/seo/related-tools";
 import { FaqSection, type FaqItem } from "@/components/seo/faq-section";
+import { guidesForTool } from "@/lib/content/guides";
 import { toolSchema } from "@/lib/seo/schema";
 import Link from "next/link";
 
@@ -68,6 +69,14 @@ export function ToolPageLayout({
 
       <div className="prose-tool mt-12 max-w-3xl border-t border-border pt-8">
         {instructions}
+        {guidesForTool(tool.slug).map((g) => (
+          <p key={g.slug} className="rounded-lg border border-border bg-accent/40 p-4">
+            <strong>Read the guide:</strong>{" "}
+            <Link href={`/guides/${g.slug}`} className="text-primary underline">
+              {g.heading}
+            </Link>
+          </p>
+        ))}
         {faq.length > 0 && <FaqSection items={faq} />}
       </div>
       <RelatedTools slug={tool.slug} />

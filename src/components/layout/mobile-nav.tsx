@@ -38,6 +38,9 @@ export function MobileNav() {
             <Link href="/tools" onClick={() => setOpen(false)} aria-current={pathname === "/tools" ? "page" : undefined} className={cn("rounded-lg px-3 py-2 text-sm font-semibold text-primary", pathname === "/tools" && "bg-accent")}>
               All Tools
             </Link>
+            <Link href="/guides" onClick={() => setOpen(false)} aria-current={pathname === "/guides" ? "page" : undefined} className={cn("rounded-lg px-3 py-2 text-sm font-semibold", pathname === "/guides" && "bg-accent")}>
+              Writing guides
+            </Link>
             {CATEGORIES.map((category) => (
               <div key={category.id}>
                 <Link

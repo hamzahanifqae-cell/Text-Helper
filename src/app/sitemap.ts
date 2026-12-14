@@ -3,6 +3,7 @@ import { TOOLS } from "@/lib/registry/tools";
 import { CATEGORIES } from "@/lib/registry/categories";
 import { hasCategoryPage } from "@/lib/registry/category-links";
 import { siteConfig } from "@/lib/config/site";
+import { GUIDES } from "@/lib/content/guides";
 import {
   CONTENT_UPDATED,
   PAGE_UPDATED_9_NOV,
@@ -43,5 +44,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
-  return [...updatedHubs, ...policyPages, ...categoryPages, ...toolPages];
+  const guidePages = [
+    { url: `${base}/guides`, lastModified: new Date(`${GUIDES[0]?.updated ?? "2026-12-14"}T00:00:00Z`), changeFrequency: "weekly" as const, priority: 0.7 },
+    ...GUIDES.map((g) => ({
+      url: `${base}/guides/${g.slug}`,
+      lastModified: new Date(`${g.updated}T00:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+  return [...updatedHubs, ...policyPages, ...categoryPages, ...toolPages, ...guidePages];
 }

@@ -25,6 +25,9 @@ export function SiteHeader() {
           <div className="hidden sm:block">
             <SearchTriggerButton onToggle={() => setSearchOpen((v) => !v)} />
           </div>
+          <Link href="/guides" className="hidden rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground md:block">
+            Guides
+          </Link>
           <div className="hidden md:block">
             <AllToolsLink />
           </div>
