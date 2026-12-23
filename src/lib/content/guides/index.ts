@@ -5,12 +5,24 @@ import { formalInformalGuide } from "./formal-informal";
 import { wordsPerPageGuide } from "./words-per-page";
 import { characterLimitsGuide } from "./character-limits";
 import { headlinesGuide } from "./headlines";
+import { formalEmailGuide } from "./formal-email";
+import { introductionGuide } from "./introduction";
+import { thesisStatementGuide } from "./thesis-statement";
+import { paraphraseGuide } from "./paraphrase";
+import { summarizeGuide } from "./summarize";
+import { titleCaseGuide } from "./title-case";
 
 export { GUIDE_TOPICS } from "./types";
 export type { Guide, GuideBlock } from "./types";
 
 /** Writing guides at /guides/{slug}, newest first. Each one supports a tool. */
 export const GUIDES: Guide[] = [
+  introductionGuide,
+  thesisStatementGuide,
+  paraphraseGuide,
+  summarizeGuide,
+  formalEmailGuide,
+  titleCaseGuide,
   wordsPerPageGuide,
   characterLimitsGuide,
   headlinesGuide,

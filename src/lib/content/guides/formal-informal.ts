@@ -9,7 +9,7 @@ export const formalInformalGuide: Guide = {
     "A list of 60 informal words and their formal equivalents, the main differences between formal and informal writing, and example sentences for emails and essays.",
   published: "2026-12-14",
   updated: "2026-12-14",
-  readMinutes: 6,
+  readMinutes: 4,
   tool: "formal-informal-converter",
   toolPitch: "Paste any text and switch it between formal and informal in one click.",
   intro: [

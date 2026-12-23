@@ -11,7 +11,7 @@ export const characterLimitsGuide: Guide = {
     "Character limits for X, Instagram, LinkedIn, Threads, Bluesky and YouTube, checked in December 2026, plus where sources disagree and what gets cut off early.",
   published: "2026-12-23",
   updated: "2026-12-23",
-  readMinutes: 5,
+  readMinutes: 3,
   tool: "character-counter",
   toolPitch: "Paste a post to check its length before you publish.",
   intro: [

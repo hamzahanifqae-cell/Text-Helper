@@ -9,7 +9,7 @@ export const conclusionGuide: Guide = {
     "A simple three-part method for writing a strong conclusion, examples for essays, research papers and reports, sentence starters, and the mistakes to avoid.",
   published: "2026-12-14",
   updated: "2026-12-14",
-  readMinutes: 7,
+  readMinutes: 5,
   tool: "conclusion-generator",
   toolPitch: "Stuck? Paste your essay and get a draft closing paragraph to compare with your own.",
   intro: [

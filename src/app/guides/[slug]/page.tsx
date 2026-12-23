@@ -113,8 +113,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     ...guide.blocks.filter((b) => b.level !== "h3").map((b) => ({ id: anchor(b.h), label: b.h })),
     { id: "faq-heading", label: "Frequently asked questions" },
   ];
-  // Same topic first, then the rest.
-  const more = GUIDES.filter((g) => g.slug !== guide.slug)
+  // Same topic first, then the rest. Starting after the current guide spreads the links across all guides.
+  const position = GUIDES.indexOf(guide);
+  const more = [...GUIDES.slice(position + 1), ...GUIDES.slice(0, position)]
     .sort((a, b) => Number(b.topic === guide.topic) - Number(a.topic === guide.topic))
     .slice(0, 3);
   const toolCard = tool ? (

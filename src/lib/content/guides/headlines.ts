@@ -9,7 +9,7 @@ export const headlinesGuide: Guide = {
     "A practical way to write clear headlines: 12 weak headlines rewritten, 6 patterns with 18 examples, how long to make them, and how to avoid clickbait.",
   published: "2026-12-23",
   updated: "2026-12-23",
-  readMinutes: 6,
+  readMinutes: 5,
   tool: "headline-generator",
   toolPitch: "Paste your article to get several headline options based on what it says.",
   intro: [

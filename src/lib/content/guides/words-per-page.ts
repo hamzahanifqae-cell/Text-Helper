@@ -9,7 +9,7 @@ export const wordsPerPageGuide: Guide = {
     "1,000 words is about 2 pages single-spaced or 4 double-spaced. See charts from 250 to 5,000 words, what changes the count, and how to handle a page limit.",
   published: "2026-12-23",
   updated: "2026-12-23",
-  readMinutes: 5,
+  readMinutes: 3,
   tool: "word-counter",
   toolPitch: "Paste your draft to see its word count, then match it to the chart below.",
   intro: [
