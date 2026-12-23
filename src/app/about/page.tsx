@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 import {
   getAiTools,
@@ -18,13 +19,12 @@ export default function AboutPage() {
   const aiCount = getAiTools().length;
 
   return (
-    <div className="container-page max-w-2xl py-10 prose-tool">
+    <div className="container-page page-reading py-10 sm:py-14 prose-tool">
       <h1 className="text-2xl font-semibold">About {siteConfig.name}</h1>
 
       <p>
-        {siteConfig.name} is a toolkit for everyday text work: counting, cleaning, formatting, comparing,
-        and - for the tools marked &quot;AI&quot; - rewriting and summarizing text with the help of an
-        external AI model.
+        {siteConfig.name} is a set of free tools for everyday text jobs: counting, cleaning, formatting and
+        comparing. Tools marked &quot;AI&quot; also rewrite and summarize text, using an outside AI model.
       </p>
 
       <h2 className="text-lg font-semibold">How the tools work</h2>
@@ -67,6 +67,28 @@ export default function AboutPage() {
           audience comprehension.
         </li>
       </ul>
+
+      <h2 className="text-lg font-semibold">Why it exists</h2>
+      <p>
+        Small text jobs often mean opening a different website for each one, and many of them want an account
+        first. {siteConfig.name} keeps those jobs in one place with no sign-up. Tools that can run in your browser
+        do, so a private draft doesn&apos;t have to be uploaded just to count its words.
+      </p>
+
+      <h2 className="text-lg font-semibold">How the guides and examples work</h2>
+      <p>
+        The{" "}
+        <Link href="/guides" className="text-primary underline">
+          writing guides
+        </Link>{" "}
+        explain the rule behind a tool, so you can do the job yourself or judge the result. Most example sentences
+        are made up to show a point. Results from AI tools can change from one run to the next, so treat every AI
+        example as an illustration.
+      </p>
+      <p>
+        Facts that change, such as character limits, carry the date they were checked. If you find an error, send
+        us the page address and what&apos;s wrong, and we&apos;ll correct it.
+      </p>
 
       <h2 className="text-lg font-semibold">Who publishes this site</h2>
       <p>

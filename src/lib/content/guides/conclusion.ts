@@ -2,6 +2,7 @@ import type { Guide } from "./types";
 
 export const conclusionGuide: Guide = {
   slug: "how-to-write-a-conclusion",
+  topic: "Essays and school work",
   title: "How to Write a Conclusion (With Examples)",
   heading: "How to write a conclusion paragraph, with examples",
   description:

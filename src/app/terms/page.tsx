@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <div className="container-page max-w-2xl py-10 prose-tool">
+    <div className="container-page page-reading py-10 sm:py-14 prose-tool">
       <h1 className="text-2xl font-semibold">Terms of Use</h1>
 
       <h2 className="text-lg font-semibold">The tools are provided &quot;as is&quot;</h2>

@@ -110,6 +110,14 @@ export function CategoryNav() {
         </div>
       </DropdownPrimitive.Root>
 
+      <Link
+        href="/guides"
+        aria-current={pathname === "/guides" ? "page" : pathname.startsWith("/guides/") ? "location" : undefined}
+        className={navClass(pathname.startsWith("/guides"))}
+      >
+        Guides
+      </Link>
+
       <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className={navClass(pathname === "/about")}>
         About
       </Link>

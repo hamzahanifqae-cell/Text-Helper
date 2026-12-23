@@ -35,8 +35,8 @@ export const TOOL_CONTENT_UPDATED: Record<string, Date> = {
   "text-simplifier": new Date("2026-12-14T00:00:00.000Z"),
   "text-expander": new Date("2026-12-03T00:00:00.000Z"),
   "tone-changer": new Date("2026-12-14T00:00:00.000Z"),
-  "flow-consistency-improver": new Date("2026-11-23T00:00:00.000Z"),
-  "inclusive-language-checker": new Date("2026-11-23T00:00:00.000Z"),
+  "flow-consistency-improver": new Date("2026-12-23T00:00:00.000Z"),
+  "inclusive-language-checker": new Date("2026-12-23T00:00:00.000Z"),
   "introduction-generator": new Date("2026-12-14T00:00:00.000Z"),
   "outline-generator": new Date("2026-12-14T00:00:00.000Z"),
 };
@@ -52,3 +52,6 @@ export const PAGE_UPDATED_23_NOV = new Date("2026-11-23T00:00:00.000Z");
 
 /** Category pages gained a tool comparison table on 30 November 2026. */
 export const PAGE_UPDATED_30_NOV = new Date("2026-11-30T00:00:00.000Z");
+
+/** Category help sections and the longer About page. */
+export const PAGE_UPDATED_23_DEC = new Date("2026-12-23T00:00:00.000Z");

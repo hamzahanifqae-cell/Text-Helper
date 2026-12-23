@@ -9,7 +9,7 @@ import {
   PAGE_UPDATED_9_NOV,
   PAGE_UPDATED_18_NOV,
   PAGE_UPDATED_23_NOV,
-  PAGE_UPDATED_30_NOV,
+  PAGE_UPDATED_23_DEC,
   TOOL_CONTENT_UPDATED,
 } from "@/lib/seo/content-updated";
 
@@ -20,9 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified:
       path === "/contact" || path === "/terms"
         ? PAGE_UPDATED_23_NOV
-        : path === "/about" || path === "/privacy"
-          ? PAGE_UPDATED_18_NOV
-          : PAGE_UPDATED_9_NOV,
+        : path === "/about"
+          ? PAGE_UPDATED_23_DEC
+          : path === "/privacy"
+            ? PAGE_UPDATED_18_NOV
+            : PAGE_UPDATED_9_NOV,
     changeFrequency: "yearly" as const,
     priority: 0.4,
   }));
@@ -34,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const categoryPages = CATEGORIES.filter((c) => hasCategoryPage(c.id)).map((c) => ({
     url: `${base}/categories/${c.id}`,
-    lastModified: PAGE_UPDATED_30_NOV,
+    lastModified: PAGE_UPDATED_23_DEC,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

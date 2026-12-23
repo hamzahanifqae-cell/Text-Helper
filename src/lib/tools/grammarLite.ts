@@ -61,7 +61,7 @@ export const US_TO_UK: Record<string, string> = {
   liter: "litre", liters: "litres", meter: "metre", meters: "metres",
   fiber: "fibre", defense: "defence", offense: "offence", license: "licence",
   catalog: "catalogue", catalogs: "catalogues", dialog: "dialogue",
-  dialogs: "dialogues", gray: "grey", travelling: "travelling",
+  dialogs: "dialogues", gray: "grey", traveling: "travelling",
   traveled: "travelled", canceled: "cancelled", canceling: "cancelling",
   modeling: "modelling", jewelry: "jewellery", airplane: "aeroplane",
   math: "maths", program: "programme",

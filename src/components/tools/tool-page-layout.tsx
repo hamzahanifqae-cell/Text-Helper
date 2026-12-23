@@ -67,19 +67,24 @@ export function ToolPageLayout({
 
       <div className="workspace-shell">{children}</div>
 
-      <div className="prose-tool mt-12 max-w-3xl border-t border-border pt-8">
-        {instructions}
-        {guidesForTool(tool.slug).map((g) => (
-          <p key={g.slug} className="rounded-lg border border-border bg-accent/40 p-4">
-            <strong>Read the guide:</strong>{" "}
-            <Link href={`/guides/${g.slug}`} className="text-primary underline">
-              {g.heading}
-            </Link>
-          </p>
-        ))}
-        {faq.length > 0 && <FaqSection items={faq} />}
+      <div className="reading-grid mt-12 border-t border-border pt-10">
+        <div className="prose-tool">
+          {instructions}
+          {faq.length > 0 && <FaqSection items={faq} />}
+        </div>
+        <aside aria-label="Guides and related tools">
+          <div className="side-sticky flex flex-col gap-4">
+            {guidesForTool(tool.slug).map((g) => (
+              <Link key={g.slug} href={`/guides/${g.slug}`} className="side-card group block bg-accent/40 hover:border-primary">
+                <span className="side-title">Read the guide</span>
+                <span className="mt-2 block font-semibold leading-snug group-hover:text-primary">{g.heading}</span>
+                <span className="mt-1.5 block text-sm text-muted-foreground">{g.readMinutes} min read</span>
+              </Link>
+            ))}
+            <RelatedTools slug={tool.slug} />
+          </div>
+        </aside>
       </div>
-      <RelatedTools slug={tool.slug} />
     </div>
   );
 }

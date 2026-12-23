@@ -33,16 +33,29 @@ export interface ReadabilityScores {
 
 export function computeReadability(text: string): ReadabilityScores {
   const words = splitWords(text);
-  const wordCount = Math.max(1, countWords(text));
-  const sentenceCount = Math.max(1, countSentences(text));
+  const rawWordCount = countWords(text);
+  const rawSentenceCount = countSentences(text);
+  if (rawWordCount === 0 || words.length === 0) {
+    return {
+      fleschReadingEase: 0,
+      fleschKincaidGrade: 0,
+      gunningFog: 0,
+      averageWordLength: 0,
+      averageSentenceLength: 0,
+      totalSyllables: 0,
+      complexWordRatio: 0,
+    };
+  }
+  const wordCount = rawWordCount;
+  const sentenceCount = Math.max(1, rawSentenceCount);
   const totalSyllables = words.reduce((sum, w) => sum + countSyllables(w), 0);
   const complexWords = words.filter((w) => countSyllables(w) >= 3).length;
 
   const avgSentenceLength = wordCount / sentenceCount;
-  const avgSyllablesPerWord = words.length > 0 ? totalSyllables / words.length : 0;
+  const avgSyllablesPerWord = totalSyllables / words.length;
   const totalChars = words.reduce((sum, w) => sum + w.length, 0);
-  const avgWordLength = words.length > 0 ? totalChars / words.length : 0;
-  const complexWordRatio = words.length > 0 ? (complexWords / words.length) * 100 : 0;
+  const avgWordLength = totalChars / words.length;
+  const complexWordRatio = (complexWords / words.length) * 100;
 
   const fleschReadingEase = 206.835 - 1.015 * avgSentenceLength - 84.6 * avgSyllablesPerWord;
   const fleschKincaidGrade = 0.39 * avgSentenceLength + 11.8 * avgSyllablesPerWord - 15.59;

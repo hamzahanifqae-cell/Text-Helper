@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { AIRewriteWorkspace } from "@/components/tools/ai-rewrite-workspace";
 
 const tool = getTool("inclusive-language-checker")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("inclusive-language-checker")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -31,6 +33,7 @@ export default function Page() {
             <li>Judgments about inclusive language vary by audience, region, and context - treat suggestions as a starting point, not a final ruling.</li>
             <li>This tool does not flag every possible issue, and may occasionally suggest a change that isn&apos;t needed for your audience.</li>
           </ul>
+          <ToolGuide slug="inclusive-language-checker" />
         </>
       }
     >

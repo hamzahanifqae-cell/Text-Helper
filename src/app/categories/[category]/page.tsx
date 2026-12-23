@@ -5,6 +5,9 @@ import { CATEGORIES, getCategory } from "@/lib/registry/categories";
 import { getTool, getToolsByCategory, isOptionalAiLocalTool, type ToolMeta } from "@/lib/registry/tools";
 import { hasCategoryPage, singleToolSlug } from "@/lib/registry/category-links";
 import { ToolCard } from "@/components/tools/tool-card";
+import { GuideSections } from "@/components/tools/tool-guide";
+import { CATEGORY_GUIDES } from "@/lib/content/category-guides";
+import { guidesForTool } from "@/lib/content/guides";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CATEGORY_DESCRIPTIONS, pageMetadata } from "@/lib/seo/metadata";
@@ -38,6 +41,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const onlySlug = singleToolSlug(category.id);
   if (onlySlug) permanentRedirect(`/tools/${onlySlug}`);
   const tools = getToolsByCategory(category.id);
+  const help = CATEGORY_GUIDES[category.id];
+  const guides = tools.flatMap((tool) => guidesForTool(tool.slug));
 
   return (
     <div className="container-page py-10 sm:py-14">
@@ -50,7 +55,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         <span aria-current="page">{category.title}</span>
       </nav>
       <h1 className="section-heading">{category.title}</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">{category.audience}</p>
+      <p className="mt-2 max-w-2xl text-muted-foreground">
+        For {category.audience.charAt(0).toLowerCase() + category.audience.slice(1)}
+      </p>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{category.choose}</p>
       {getTool(category.startSlug) ? (
         <p className="mt-3 text-sm">
@@ -100,6 +107,32 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           tool by where its text is processed.
         </p>
       </section>
+      {help || guides.length > 0 ? (
+        <div className="reading-grid mt-12 border-t border-border pt-10">
+          {help ? (
+            <div className="prose-tool">
+              <GuideSections sections={help} />
+            </div>
+          ) : null}
+          {guides.length > 0 ? (
+            <aside aria-label="Related guides">
+              <div className="side-sticky side-card">
+                <h2 className="side-title">Related guides</h2>
+                <ul className="mt-3 flex flex-col gap-3.5">
+                  {guides.map((g) => (
+                    <li key={g.slug}>
+                      <Link href={`/guides/${g.slug}`} className="font-medium leading-snug text-primary hover:underline">
+                        {g.heading}
+                      </Link>
+                      <p className="mt-0.5 text-sm text-muted-foreground">{g.readMinutes} min read</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+          ) : null}
+        </div>
+      ) : null}
       <AdSlot slot="category-bottom" className="mt-10" enabled={adsenseConfig.enabled} clientId={adsenseConfig.clientId} />
     </div>
   );

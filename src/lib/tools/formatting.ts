@@ -20,11 +20,20 @@ export function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (c) => HTML_ESCAPE_MAP[c] ?? c);
 }
 
+function codePointToChar(code: number): string {
+  if (!Number.isFinite(code) || code < 0 || code > 0x10ffff) return "";
+  try {
+    return String.fromCodePoint(code);
+  } catch {
+    return "";
+  }
+}
+
 export function unescapeHtml(text: string): string {
   return text
     .replace(/&amp;|&lt;|&gt;|&quot;|&#39;|&apos;|&nbsp;/g, (c) => HTML_UNESCAPE_MAP[c] ?? c)
-    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, code: string) => String.fromCodePoint(parseInt(code, 16)));
+    .replace(/&#(\d+);/g, (_, code: string) => codePointToChar(Number(code)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, code: string) => codePointToChar(parseInt(code, 16)));
 }
 
 export interface UrlEncodeResult {

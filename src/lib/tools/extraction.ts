@@ -51,7 +51,9 @@ export interface RedactResult {
 
 function looksLikePhoneCandidate(match: string): boolean {
   const digits = match.replace(/\D/g, "");
-  return digits.length >= 7 && digits.length <= 15;
+  if (digits.length < 7 || digits.length > 15) return false;
+  // Bare digit runs (order IDs, years ranges) are not phones — require separators or +.
+  return /[()\s.+-]/.test(match) || match.trimStart().startsWith("+");
 }
 
 export function redactPII(text: string, options: RedactOptions = {}): RedactResult {

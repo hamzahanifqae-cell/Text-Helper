@@ -1,5 +1,9 @@
 import type { FaqItem } from "@/components/seo/faq-section";
 
+/** Groups on the guides page, in display order. */
+export const GUIDE_TOPICS = ["Essays and school work", "Grammar and style", "Posts and headlines"] as const;
+export type GuideTopic = (typeof GUIDE_TOPICS)[number];
+
 export interface GuideBlock {
   h: string;
   /** "h2" by default; "h3" for a sub-section. */
@@ -13,6 +17,7 @@ export interface GuideBlock {
 
 export interface Guide {
   slug: string;
+  topic: GuideTopic;
   /** Search title (the site name is appended). */
   title: string;
   /** Visible H1. */

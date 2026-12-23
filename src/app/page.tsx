@@ -7,6 +7,8 @@ import { categoryHref } from "@/lib/registry/category-links";
 import { categoryColor } from "@/lib/registry/tool-colors";
 import { ToolCard } from "@/components/tools/tool-card";
 import { ToolIcon } from "@/components/tools/tool-icon";
+import { GuideCard } from "@/components/guides/guide-card";
+import { GUIDES } from "@/lib/content/guides";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { buttonVariants } from "@/components/ui/button";
 import { adsenseConfig, siteConfig } from "@/lib/config/site";
@@ -105,6 +107,13 @@ export default function HomePage() {
             </Link>;
           })}</div>
         </div>
+      </section>
+      <section className="container-page pt-12 sm:pt-16">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+          <div><p className="eyebrow mb-2">Writing guides</p><h2 className="section-heading">Learn the rule, then use the tool.</h2></div>
+          <Link href="/guides" className="flex items-center gap-2 text-sm font-semibold text-primary">All guides <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">{GUIDES.slice(0, 3).map(guide => <GuideCard key={guide.slug} guide={guide} />)}</div>
       </section>
       <section className="container-page py-12 sm:py-16">
         <div className="grid gap-8 rounded-2xl border border-border bg-card p-6 sm:p-9 md:grid-cols-[1fr_1.5fr]">

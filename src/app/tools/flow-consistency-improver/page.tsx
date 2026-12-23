@@ -1,6 +1,7 @@
 import { getTool } from "@/lib/registry/tools";
 import { toolPageMetadata } from "@/lib/seo/metadata";
 import { ToolPageLayout } from "@/components/tools/tool-page-layout";
+import { ToolGuide, guideFaq } from "@/components/tools/tool-guide";
 import { AIRewriteWorkspace } from "@/components/tools/ai-rewrite-workspace";
 
 const tool = getTool("flow-consistency-improver")!;
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <ToolPageLayout
       tool={tool}
+      faq={guideFaq("flow-consistency-improver")}
       instructions={
         <>
           <h2>How it works</h2>
@@ -39,6 +41,7 @@ export default function Page() {
               for that.
             </li>
           </ul>
+          <ToolGuide slug="flow-consistency-improver" />
         </>
       }
     >

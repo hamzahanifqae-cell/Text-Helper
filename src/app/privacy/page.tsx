@@ -20,7 +20,7 @@ export default function PrivacyPage() {
   const aiTools = getAiTools();
 
   return (
-    <div className="container-page max-w-2xl py-10 prose-tool">
+    <div className="container-page page-reading py-10 sm:py-14 prose-tool">
       <h1 className="text-2xl font-semibold">Privacy</h1>
       <p className="text-sm text-muted-foreground">Last updated: 18 November 2026.</p>
 

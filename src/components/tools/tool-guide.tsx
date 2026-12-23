@@ -1,4 +1,4 @@
-import { TOOL_GUIDES } from "@/lib/content/tool-guides";
+import { TOOL_GUIDES, type GuideSection } from "@/lib/content/tool-guides";
 
 /**
  * Extra how-to content for a tool page: written guide sections that sit under the page's own
@@ -6,10 +6,14 @@ import { TOOL_GUIDES } from "@/lib/content/tool-guides";
  */
 export function ToolGuide({ slug }: { slug: string }) {
   const guide = TOOL_GUIDES[slug];
-  if (!guide) return null;
+  return guide ? <GuideSections sections={guide.sections} /> : null;
+}
+
+/** Written help sections, shared by tool and category pages. */
+export function GuideSections({ sections }: { sections: GuideSection[] }) {
   return (
     <>
-      {guide.sections.map((s) => (
+      {sections.map((s) => (
         <section key={s.h}>
           <h2>{s.h}</h2>
           {s.p?.map((text) => <p key={text}>{text}</p>)}

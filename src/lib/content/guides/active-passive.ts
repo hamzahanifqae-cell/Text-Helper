@@ -2,6 +2,7 @@ import type { Guide } from "./types";
 
 export const activePassiveGuide: Guide = {
   slug: "active-and-passive-voice-examples",
+  topic: "Grammar and style",
   title: "Active and Passive Voice: 40 Examples and Rules",
   heading: "Active and passive voice: 40 examples, with the rules",
   description:

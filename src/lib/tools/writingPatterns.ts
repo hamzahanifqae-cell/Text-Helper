@@ -33,7 +33,7 @@ export interface WritingPatternReport {
   burstiness: number;
   vocabularyTypeTokenRatio: number;
   transitionWordDensityPer100Words: number;
-  repeatedSentenceStarters: Array<{ starter: string; count: number }>;
+  repeatedSentenceStarters: { starter: string; count: number }[];
   longestSentenceWords: number;
   shortestSentenceWords: number;
 }

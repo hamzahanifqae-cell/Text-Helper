@@ -2,6 +2,7 @@ import type { Guide } from "./types";
 
 export const formalInformalGuide: Guide = {
   slug: "formal-and-informal-words-list",
+  topic: "Grammar and style",
   title: "Formal vs Informal Words: 60 Swaps & Examples",
   heading: "Formal vs informal writing: 60 word swaps, with examples",
   description:
